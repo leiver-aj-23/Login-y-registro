@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Loan - Iniciar Sesión</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: nova slim;
+        }
+        
+        .logo h1 {
+            font-size: 50px;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: 1px;
+            font-family: Nova Slim;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus {
+            border-color: #000;
+            outline: none;
+        }
+        
+        .forgot-password {
+            display: block;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #f3a30e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #333;
+        }
+        
+        .switch-form {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .switch-form a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+        
+        .alert {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .alert-error {
+            background-color: #ffe6e6;
+            color: #d00;
+            border: 1px solid #ffcccc;
+        }
+        
+        .alert-success {
+            background-color: #e6ffe6;
+            color: #008000;
+            border: 1px solid #ccffcc;
+        }
+        
+        .page {
+            display: none;
+            width: 100%;
+        }
+        
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Página de Inicio de Sesión -->
+    <div id="login-page" class="page active">
+        <div class="container">
+            <div class="logo">
+                <h1>Your <br>Loan</h1>
+            </div>
+            
+            <div class="form-container">
+                <form id="loginForm" method="POST" action="">
+                    <div class="form-group">
+                        <label for="login-email">E-mail:</label>
+                        <input type="email" id="login-email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Contraseña:</label>
+                        <input type="password" id="login-password" name="password" required>
+                    </div>
+                    
+                    <a href="#" class="forgot-password">¿olvidaste tu contraseña?</a>
+                    
+                    <button type="submit" class="btn">Continuar</button>
+                </form>
+                
+                <div class="switch-form">
+                    <p>¿No tienes cuenta? <a href="#" onclick="showPage('register')">Regístrate</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Página de Registro -->
+    <div id="register-page" class="page">
+        <div class="container">
+            <div class="logo">
+                <h1>Your Loan</h1>
+            </div>
+            
+            <div class="form-container">
+                <form id="registerForm" method="POST" action="">
+                    <div class="form-group">
+                        <label for="register-name">Nombre completo:</label>
+                        <input type="text" id="register-name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">E-mail:</label>
+                        <input type="email" id="register-email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Contraseña:</label>
+                        <input type="password" id="register-password" name="password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirmar contraseña:</label>
+                        <input type="password" id="register-confirm-password" name="confirm_password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">Continuar</button>
+                </form>
+                
+                <div class="switch-form">
+                    <p>¿Ya tienes cuenta? <a href="#" onclick="showPage('login')">Inicia sesión</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para cambiar entre formularios de login y registro
+        function showPage(page) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(pageElement => {
+                pageElement.classList.remove('active');
+            });
+            
+            // Mostrar la página seleccionada
+            document.getElementById(page + '-page').classList.add('active');
+        }
+        
+        // Manejar el formulario de inicio de sesión
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Aquí iría la lógica de autenticación con PHP
+            // Por ahora, simulamos un login exitoso
+            if (email && password) {
+                alert('Inicio de sesión exitoso. Redirigiendo...');
+                // En un sistema real, aquí redirigiríamos a la página principal
+                // window.location.href = 'dashboard.php';
+            } else {
+                alert('Por favor, completa todos los campos');
+            }
+        });
+        
+        // Manejar el formulario de registro
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            // Validaciones básicas
+            if (password !== confirmPassword) {
+                alert('Las contraseñas no coinciden');
+                return;
+            }
+            
+            if (name && email && password) {
+                alert('Registro exitoso. Redirigiendo...');
+                // En un sistema real, aquí redirigiríamos a la página principal
+                // window.location.href = 'dashboard.php';
+            } else {
+                alert('Por favor, completa todos los campos');
+            }
+        });
+    </script>
+</body>
+</html>
